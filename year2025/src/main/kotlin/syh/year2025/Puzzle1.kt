@@ -1,9 +1,9 @@
-package syh.year2025
+﻿package syh.year2025
 
 import kotlin.math.abs
 import syh.library.AbstractAocDay
 
-class Puzzle1 : AbstractAocDay(2025, 1) {
+class Puzzle1 : AbstractAocDay(1) {
 
     override fun doA(file: String): String {
 

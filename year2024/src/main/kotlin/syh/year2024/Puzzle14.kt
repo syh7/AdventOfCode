@@ -1,10 +1,10 @@
-package syh.year2024
+﻿package syh.year2024
 
 import kotlin.math.floor
 import syh.library.AbstractAocDay
 import syh.library.Coord
 
-class Puzzle14 : AbstractAocDay(2024, 14) {
+class Puzzle14 : AbstractAocDay(14) {
     override fun doA(file: String): String {
         val robots = readSingleLineFile(file).map { Robot.readRobot(it) }
         robots.forEach { println(it) }

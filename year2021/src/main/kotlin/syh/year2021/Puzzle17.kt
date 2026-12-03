@@ -1,9 +1,9 @@
-package syh.year2021
+﻿package syh.year2021
 
 import syh.library.AbstractAocDay
 import syh.library.Coord
 
-class Puzzle17 : AbstractAocDay(2021, 17) {
+class Puzzle17 : AbstractAocDay(17) {
     override fun doA(file: String): String {
         val (xRange, yRange) = readSingleLineFile(file)[0]
             .removePrefix("target area: ")

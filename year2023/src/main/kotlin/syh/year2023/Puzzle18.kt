@@ -1,11 +1,11 @@
-package syh.year2023
+﻿package syh.year2023
 
 import java.util.function.Function
 import kotlin.math.abs
 import syh.library.AbstractAocDay
 
 
-class Puzzle18 : AbstractAocDay(2023, 18) {
+class Puzzle18 : AbstractAocDay(18) {
     override fun doA(file: String): String {
         val lines = readSingleLineFile(file)
 

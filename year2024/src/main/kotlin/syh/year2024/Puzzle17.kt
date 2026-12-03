@@ -1,10 +1,10 @@
-package syh.year2024
+﻿package syh.year2024
 
 import java.util.ArrayDeque
 import kotlin.math.pow
 import syh.library.AbstractAocDay
 
-class Puzzle17 : AbstractAocDay(2024, 17) {
+class Puzzle17 : AbstractAocDay(17) {
     override fun doA(file: String): String {
         val (registerStr, instructionStr) = readDoubleLineFile(file)
         val registers = readRegisters(registerStr)

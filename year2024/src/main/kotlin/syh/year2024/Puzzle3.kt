@@ -1,8 +1,8 @@
-package syh.year2024
+﻿package syh.year2024
 
 import syh.library.AbstractAocDay
 
-class Puzzle3 : AbstractAocDay(2024, 3) {
+class Puzzle3 : AbstractAocDay(3) {
     override fun doA(file: String): String {
         val regex = Regex("mul\\(\\d{1,3},\\d{1,3}\\)")
         val memory = readSingleLineFile(file).joinToString()

@@ -1,9 +1,9 @@
-package syh.year2023
+﻿package syh.year2023
 
 import kotlin.math.pow
 import syh.library.AbstractAocDay
 
-class Puzzle4 : AbstractAocDay(2023, 4) {
+class Puzzle4 : AbstractAocDay(4) {
     override fun doA(file: String): String {
         val cards = readSingleLineFile(file)
             .map { readCard(it) }

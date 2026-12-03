@@ -1,9 +1,9 @@
-package syh.year2025
+﻿package syh.year2025
 
 import syh.library.AbstractAocDay
 import syh.library.merge
 
-class Puzzle5 : AbstractAocDay(2025, 5) {
+class Puzzle5 : AbstractAocDay(5) {
     override fun doA(file: String): String {
         val (rangeLines, availableLines) = readDoubleLineFile(file)
         val ranges = rangeLines.split("\r\n")

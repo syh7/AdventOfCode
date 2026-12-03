@@ -1,10 +1,10 @@
-package syh.year2022
+﻿package syh.year2022
 
 import kotlin.math.max
 import kotlin.math.min
 import syh.library.AbstractAocDay
 
-class Puzzle14 : AbstractAocDay(2022, 14) {
+class Puzzle14 : AbstractAocDay(14) {
 
     override fun doA(file: String): String {
         val lines = readSingleLineFile(file)

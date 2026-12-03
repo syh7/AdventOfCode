@@ -1,9 +1,9 @@
-package syh.year2022
+﻿package syh.year2022
 
 import syh.library.AbstractAocDay
 import syh.library.calculateLCM
 
-class Puzzle11 : AbstractAocDay(2022, 11) {
+class Puzzle11 : AbstractAocDay(11) {
     override fun doA(file: String): String {
         val monkeys = readDoubleLineFile(file).map { parseMonkey(it) }
 

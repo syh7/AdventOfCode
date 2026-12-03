@@ -1,11 +1,11 @@
-package syh.year2021
+﻿package syh.year2021
 
 import syh.library.AbstractAocDay
 import syh.library.Coord
 import syh.library.Direction
 import syh.library.Grid
 
-class Puzzle9 : AbstractAocDay(2021, 9) {
+class Puzzle9 : AbstractAocDay(9) {
 
     override fun doA(file: String): String {
         val grid = readGrid(file)

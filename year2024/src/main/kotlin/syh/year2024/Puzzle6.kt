@@ -1,10 +1,10 @@
-package syh.year2024
+﻿package syh.year2024
 
 import syh.library.AbstractAocDay
 import syh.library.Coord
 import syh.library.Direction
 
-class Puzzle6 : AbstractAocDay(2024, 6) {
+class Puzzle6 : AbstractAocDay(6) {
     override fun doA(file: String): String {
         val (start, graph) = readStartAndGraph(file)
         val path = calculatePath(start, graph)

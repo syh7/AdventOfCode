@@ -1,9 +1,9 @@
-package syh.year2021
+﻿package syh.year2021
 
 import kotlin.math.abs
 import syh.library.AbstractAocDay
 
-class Puzzle7 : AbstractAocDay(2021, 7) {
+class Puzzle7 : AbstractAocDay(7) {
 
     override fun doA(file: String): String {
         val numbers = readSingleLineFile(file)[0].split(",").map { it.toInt() }

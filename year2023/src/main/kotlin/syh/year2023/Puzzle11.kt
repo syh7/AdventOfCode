@@ -1,11 +1,11 @@
-package syh.year2023
+﻿package syh.year2023
 
 import kotlin.math.abs
 import syh.library.AbstractAocDay
 import syh.library.Coord
 
 
-class Puzzle11 : AbstractAocDay(2023, 11) {
+class Puzzle11 : AbstractAocDay(11) {
     private val GALAXY = "#"
     private val SPACE = "."
 

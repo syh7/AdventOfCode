@@ -1,4 +1,4 @@
-package syh.year2022
+﻿package syh.year2022
 
 import syh.library.AbstractAocDay
 import syh.library.Coord
@@ -6,7 +6,7 @@ import syh.library.Direction
 import syh.library.Graph
 
 
-class Puzzle12 : AbstractAocDay(2022, 12) {
+class Puzzle12 : AbstractAocDay(12) {
 
     private val START_VALUE = 0
     private val END_VALUE = 27

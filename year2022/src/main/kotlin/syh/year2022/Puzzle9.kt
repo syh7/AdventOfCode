@@ -1,9 +1,9 @@
-package syh.year2022
+﻿package syh.year2022
 
 import syh.library.AbstractAocDay
 
 
-class Puzzle9 : AbstractAocDay(2022, 9) {
+class Puzzle9 : AbstractAocDay(9) {
 
     private val UP = "U"
     private val DOWN = "D"

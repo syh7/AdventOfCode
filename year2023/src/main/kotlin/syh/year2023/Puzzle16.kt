@@ -1,4 +1,4 @@
-package syh.year2023
+﻿package syh.year2023
 
 import syh.library.AbstractAocDay
 import syh.library.Coord
@@ -6,7 +6,7 @@ import syh.library.Coord
 
 private val EMPTY = "."
 
-class Puzzle16 : AbstractAocDay(2023, 16) {
+class Puzzle16 : AbstractAocDay(16) {
     private val MIRROR_SLASH = "/"
     private val MIRROR_BACKSLASH = "\\"
     private val MIRROR_EAST_WEST = "-"

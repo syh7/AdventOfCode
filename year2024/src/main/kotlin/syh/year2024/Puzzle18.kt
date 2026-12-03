@@ -1,4 +1,4 @@
-package syh.year2024
+﻿package syh.year2024
 
 import syh.library.AbstractAocDay
 import syh.library.Coord
@@ -6,7 +6,7 @@ import syh.library.Direction
 import syh.library.Graph
 import syh.library.Node
 
-class Puzzle18 : AbstractAocDay(2024, 18) {
+class Puzzle18 : AbstractAocDay(18) {
     override fun doA(file: String): String {
         val size = if (file == "test") 6 else 70
         println("file $file means size $size")

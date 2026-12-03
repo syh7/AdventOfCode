@@ -1,11 +1,11 @@
-package syh.year2025
+﻿package syh.year2025
 
 import kotlin.math.pow
 import kotlin.math.sqrt
 import syh.library.AbstractAocDay
 import syh.library.DisjointSet
 
-class Puzzle8 : AbstractAocDay(2025, 8) {
+class Puzzle8 : AbstractAocDay(8) {
 
     data class Coord3D(val x: Long, val y: Long, val z: Long) {
 

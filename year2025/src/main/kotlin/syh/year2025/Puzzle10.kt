@@ -1,10 +1,10 @@
-package syh.year2025
+﻿package syh.year2025
 
 import syh.library.AbstractAocDay
 import syh.library.GaussianSolver
 import syh.library.findShortestPathByPredicate
 
-class Puzzle10 : AbstractAocDay(2025, 10) {
+class Puzzle10 : AbstractAocDay(10) {
     override fun doA(file: String): String {
         return readSingleLineFile(file)
             .map { Manual.parse(it) }

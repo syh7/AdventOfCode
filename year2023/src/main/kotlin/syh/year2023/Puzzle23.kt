@@ -1,11 +1,11 @@
-package syh.year2023
+﻿package syh.year2023
 
 import syh.library.AbstractAocDay
 
 
 typealias Graph = MutableList<MutableList<Puzzle23.Node>>
 
-class Puzzle23 : AbstractAocDay(2023, 23) {
+class Puzzle23 : AbstractAocDay(23) {
     override fun doA(file: String): String {
         val lines = readSingleLineFile(file)
             .map { it.split("").filter { c -> c.isNotEmpty() } }

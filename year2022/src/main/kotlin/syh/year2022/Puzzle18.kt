@@ -1,10 +1,10 @@
-package syh.year2022
+﻿package syh.year2022
 
 import java.util.Stack
 import syh.library.AbstractAocDay
 
 
-class Puzzle18 : AbstractAocDay(2022, 18) {
+class Puzzle18 : AbstractAocDay(18) {
 
     override fun doA(file: String): String {
         val blocks = readSingleLineFile(file).map { parseCoord(it) }

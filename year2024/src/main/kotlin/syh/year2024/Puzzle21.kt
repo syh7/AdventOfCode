@@ -1,9 +1,9 @@
-package syh.year2024
+﻿package syh.year2024
 
 import kotlin.math.min
 import syh.library.AbstractAocDay
 
-class Puzzle21 : AbstractAocDay(2024, 21) {
+class Puzzle21 : AbstractAocDay(21) {
     override fun doA(file: String): String {
         val memoise = mutableMapOf<Pair<String, Int>, Long>()
 

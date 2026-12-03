@@ -1,11 +1,11 @@
-package syh.year2022
+﻿package syh.year2022
 
 import kotlin.math.max
 import kotlin.math.min
 import syh.library.AbstractAocDay
 
 
-class Puzzle16 : AbstractAocDay(2022, 16) {
+class Puzzle16 : AbstractAocDay(16) {
 
     override fun doA(file: String): String {
         val valves = readSingleLineFile(file).map { Valve.parse(it) }

@@ -1,11 +1,11 @@
-package syh.year2021
+﻿package syh.year2021
 
 import syh.library.AbstractAocDay
 import syh.library.Coord
 import syh.library.Direction
 import syh.library.findShortestPath
 
-class Puzzle15 : AbstractAocDay(2021, 15) {
+class Puzzle15 : AbstractAocDay(15) {
 
     override fun doA(file: String): String {
         val grid = readSingleLineFile(file).map { line -> line.map { it.digitToInt() } }

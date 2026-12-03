@@ -1,9 +1,9 @@
-package syh.year2024
+﻿package syh.year2024
 
 import syh.library.AbstractAocDay
 import syh.library.Memoization
 
-class Puzzle19 : AbstractAocDay(2024, 19) {
+class Puzzle19 : AbstractAocDay(19) {
     override fun doA(file: String): String {
         val (a, b) = readDoubleLineFile(file)
         val towels = a.split(", ")

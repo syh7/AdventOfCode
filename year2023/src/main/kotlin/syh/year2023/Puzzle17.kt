@@ -1,4 +1,4 @@
-package syh.year2023
+﻿package syh.year2023
 
 import syh.library.AbstractAocDay
 import syh.library.Coord
@@ -6,7 +6,7 @@ import syh.library.Direction
 import syh.library.findShortestPathByPredicate
 
 
-class Puzzle17 : AbstractAocDay(2023, 17) {
+class Puzzle17 : AbstractAocDay(17) {
 
     data class CoordWithDirectionAndLength(
         val coord: Coord,

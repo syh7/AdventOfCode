@@ -1,9 +1,9 @@
-package syh.year2022
+﻿package syh.year2022
 
 import syh.library.AbstractAocDay
 
 
-class Puzzle10 : AbstractAocDay(2022, 10) {
+class Puzzle10 : AbstractAocDay(10) {
 
     private val LIT = "#"
     private val DARK = " " // supposed to be '.' but this is better readable in the terminal

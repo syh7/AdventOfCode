@@ -1,4 +1,4 @@
-package syh.year2023
+﻿package syh.year2023
 
 import java.math.BigDecimal
 import syh.library.AbstractAocDay
@@ -7,7 +7,7 @@ import syh.library.AbstractAocDay
  * all math courtesy of reddit
  * https://www.reddit.com/r/adventofcode/comments/18pnycy/2023_day_24_solutions/?sort=top
  */
-class Puzzle24 : AbstractAocDay(2023, 24) {
+class Puzzle24 : AbstractAocDay(24) {
     override fun doA(file: String): String {
         val min = if (file == "test") BigDecimal.valueOf(7) else BigDecimal.valueOf(200000000000000)
         val max = if (file == "test") BigDecimal.valueOf(27) else BigDecimal.valueOf(400000000000000)

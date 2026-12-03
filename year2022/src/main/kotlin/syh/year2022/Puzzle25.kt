@@ -1,10 +1,10 @@
-package syh.year2022
+﻿package syh.year2022
 
 import kotlin.math.pow
 import syh.library.AbstractAocDay
 
 
-class Puzzle25 : AbstractAocDay(2022, 25) {
+class Puzzle25 : AbstractAocDay(25) {
 
     init {
         val conversions = listOf(

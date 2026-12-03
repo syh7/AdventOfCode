@@ -1,11 +1,11 @@
-package syh.year2023
+﻿package syh.year2023
 
 import org.jgrapht.alg.StoerWagnerMinimumCut
 import org.jgrapht.graph.DefaultWeightedEdge
 import org.jgrapht.graph.SimpleWeightedGraph
 import syh.library.AbstractAocDay
 
-class Puzzle25 : AbstractAocDay(2023, 25) {
+class Puzzle25 : AbstractAocDay(25) {
     override fun doA(file: String): String {
 
         val graph = SimpleWeightedGraph<String, DefaultWeightedEdge>(DefaultWeightedEdge::class.java)

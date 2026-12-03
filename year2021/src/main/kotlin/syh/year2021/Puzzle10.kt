@@ -1,8 +1,8 @@
-package syh.year2021
+﻿package syh.year2021
 
 import syh.library.AbstractAocDay
 
-class Puzzle10 : AbstractAocDay(2021, 10) {
+class Puzzle10 : AbstractAocDay(10) {
     private val openingEndingPairs = mapOf(
         '(' to ')',
         '[' to ']',

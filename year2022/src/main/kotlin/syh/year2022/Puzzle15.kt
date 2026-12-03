@@ -1,11 +1,11 @@
-package syh.year2022
+﻿package syh.year2022
 
 import kotlin.math.abs
 import syh.library.AbstractAocDay
 import syh.library.merge
 
 
-class Puzzle15 : AbstractAocDay(2022, 15) {
+class Puzzle15 : AbstractAocDay(15) {
 
     data class Coord(
         val x: Long,

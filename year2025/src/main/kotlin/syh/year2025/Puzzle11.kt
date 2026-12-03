@@ -1,8 +1,8 @@
-package syh.year2025
+﻿package syh.year2025
 
 import syh.library.AbstractAocDay
 
-class Puzzle11 : AbstractAocDay(2025, 11) {
+class Puzzle11 : AbstractAocDay(11) {
     override fun doA(file: String): String {
         val map = readMap(file)
         val paths = dfs(map, "you", "out", mutableMapOf())

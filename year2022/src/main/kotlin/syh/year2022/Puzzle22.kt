@@ -1,11 +1,11 @@
-package syh.year2022
+﻿package syh.year2022
 
 import syh.library.AbstractAocDay
 import syh.library.Coord
 import syh.library.Direction
 
 
-class Puzzle22 : AbstractAocDay(2022, 22) {
+class Puzzle22 : AbstractAocDay(22) {
 
     override fun doA(file: String): String {
         val blockSize = if (file == "test") 4 else 50

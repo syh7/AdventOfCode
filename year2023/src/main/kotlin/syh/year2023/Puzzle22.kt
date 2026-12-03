@@ -1,11 +1,11 @@
-package syh.year2023
+﻿package syh.year2023
 
 import java.util.SortedSet
 import kotlin.math.max
 import syh.library.AbstractAocDay
 
 
-class Puzzle22 : AbstractAocDay(2023, 22) {
+class Puzzle22 : AbstractAocDay(22) {
 
     private fun readFallingBricks(file: String): SortedSet<Brick> {
         val bricks: SortedSet<Brick> = readSingleLineFile(file)

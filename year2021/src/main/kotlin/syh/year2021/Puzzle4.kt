@@ -1,9 +1,9 @@
-package syh.year2021
+﻿package syh.year2021
 
 import syh.library.AbstractAocDay
 
 
-class Puzzle4 : AbstractAocDay(2021, 4) {
+class Puzzle4 : AbstractAocDay(4) {
     override fun doA(file: String): String {
         val lines = readSingleLineFile(file)
 

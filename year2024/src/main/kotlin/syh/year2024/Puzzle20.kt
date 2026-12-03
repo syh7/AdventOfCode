@@ -1,4 +1,4 @@
-package syh.year2024
+﻿package syh.year2024
 
 import java.util.Stack
 import java.util.function.Function
@@ -7,7 +7,7 @@ import syh.library.Coord
 import syh.library.Direction
 import syh.library.Node
 
-class Puzzle20 : AbstractAocDay(2024, 20) {
+class Puzzle20 : AbstractAocDay(20) {
     override fun doA(file: String): String {
         val shortcutMinimum = if (file == "test") 20 else 100
         val input = readSingleLineFile(file).map { it.split("").filter { c -> c.isNotEmpty() } }

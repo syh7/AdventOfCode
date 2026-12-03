@@ -1,10 +1,10 @@
-package syh.year2023
+﻿package syh.year2023
 
 import java.math.BigDecimal
 import syh.library.AbstractAocDay
 
 
-class Puzzle21 : AbstractAocDay(2023, 21) {
+class Puzzle21 : AbstractAocDay(21) {
     override fun doA(file: String): String {
         val lines = readSingleLineFile(file)
             .map { it.split("").filter { c -> c.isNotEmpty() } }

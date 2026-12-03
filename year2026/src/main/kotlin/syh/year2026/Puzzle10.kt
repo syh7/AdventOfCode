@@ -1,8 +1,8 @@
-package syh.year2026
+﻿package syh.year2026
 
 import syh.library.AbstractAocDay
 
-class Puzzle10 : AbstractAocDay(2026, 10) {
+class Puzzle10 : AbstractAocDay(10) {
     override fun doA(file: String): String {
         return ""
     }

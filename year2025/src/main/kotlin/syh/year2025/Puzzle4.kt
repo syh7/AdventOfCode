@@ -1,10 +1,10 @@
-package syh.year2025
+﻿package syh.year2025
 
 import syh.library.AbstractAocDay
 import syh.library.Coord
 import syh.library.Grid
 
-class Puzzle4 : AbstractAocDay(2025, 4) {
+class Puzzle4 : AbstractAocDay(4) {
     override fun doA(file: String): String {
         val input = readSingleLineFile(file).map { it.split("").filter { c -> c.isNotEmpty() } }
         val grid = Grid<String>()

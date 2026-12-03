@@ -1,4 +1,4 @@
-package syh.year2024
+﻿package syh.year2024
 
 import java.util.Stack
 import kotlin.math.min
@@ -8,7 +8,7 @@ import syh.library.Direction
 import syh.library.Graph
 import syh.library.Node
 
-class Puzzle16 : AbstractAocDay(2024, 16) {
+class Puzzle16 : AbstractAocDay(16) {
     override fun doA(file: String): String {
         val lines = readSingleLineFile(file).map { it.split("").filter { c -> c.isNotEmpty() } }
 

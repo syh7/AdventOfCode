@@ -1,8 +1,8 @@
-package syh.year2024
+﻿package syh.year2024
 
 import syh.library.AbstractAocDay
 
-class Puzzle25 : AbstractAocDay(2024, 25) {
+class Puzzle25 : AbstractAocDay(25) {
     override fun doA(file: String): String {
         val split = readDoubleLineFile(file)
         val (lockStr, keyStr) = split.partition { it.startsWith("#####") }

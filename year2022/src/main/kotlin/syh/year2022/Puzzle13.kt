@@ -1,4 +1,4 @@
-package syh.year2022
+﻿package syh.year2022
 
 import java.util.Stack
 import syh.library.AbstractAocDay
@@ -46,7 +46,7 @@ sealed interface PacketContent : Comparable<PacketContent> {
 data class Packet(val id: Int, val left: PacketContent, val right: PacketContent)
 
 
-class Puzzle13 : AbstractAocDay(2022, 13) {
+class Puzzle13 : AbstractAocDay(13) {
     override fun doA(file: String): String {
         val packets = readDoubleLineFile(file)
             .mapIndexed { index, lines ->

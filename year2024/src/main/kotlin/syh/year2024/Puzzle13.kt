@@ -1,9 +1,9 @@
-package syh.year2024
+﻿package syh.year2024
 
 import kotlin.math.floor
 import syh.library.AbstractAocDay
 
-class Puzzle13 : AbstractAocDay(2024, 13) {
+class Puzzle13 : AbstractAocDay(13) {
     override fun doA(file: String): String {
         val machines = readDoubleLineFile(file)
             .map { lines -> Machine.readMachine(lines) }

@@ -1,8 +1,8 @@
-package syh.year2026
+﻿package syh.year2026
 
 import syh.library.AbstractAocDay
 
-class Puzzle2 : AbstractAocDay(2026, 2) {
+class Puzzle2 : AbstractAocDay(2) {
 
     private val waypoints = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv"
 

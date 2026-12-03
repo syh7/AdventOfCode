@@ -1,9 +1,9 @@
-package syh.year2025
+﻿package syh.year2025
 
 import java.util.regex.Pattern
 import syh.library.AbstractAocDay
 
-class Puzzle2 : AbstractAocDay(2025, 2) {
+class Puzzle2 : AbstractAocDay(2) {
     override fun doA(file: String): String {
         val ranges = readRanges(file)
         println(ranges)

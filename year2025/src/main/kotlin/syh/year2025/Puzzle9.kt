@@ -1,11 +1,11 @@
-package syh.year2025
+﻿package syh.year2025
 
 import kotlin.math.max
 import kotlin.math.min
 import syh.library.AbstractAocDay
 import syh.library.Coord
 
-class Puzzle9 : AbstractAocDay(2025, 9) {
+class Puzzle9 : AbstractAocDay(9) {
     override fun doA(file: String): String {
         val coords = readSingleLineFile(file).map { line ->
             val (x, y) = line.split(",").map { it.toInt() }
