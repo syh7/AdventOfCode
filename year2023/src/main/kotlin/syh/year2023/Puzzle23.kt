@@ -134,7 +134,7 @@ class Puzzle23 : AbstractAocDay(23) {
             if (neighbor !in seen) {
                 seen[neighbor] = steps
                 val res = dfsOptimized(graph, neighbor, end, seen)
-                if (best == null || (res != null && res > best!!)) {
+                if (best == null || (res != null && res > best)) {
                     best = res
                 }
                 seen.remove(neighbor)
