@@ -49,19 +49,9 @@ class Puzzle5 : AbstractAocDay(5) {
 
     private fun recurseInstructionsPartB(initialValue: Long, instructions: List<(Long) -> Long>, results: MutableSet<Long>) {
         instructions.forEach { instr ->
-            print("instr: $instr with value $initialValue ")
             val newValue = instr(initialValue)
-            println(" becomes $newValue")
-            if (newValue > 9999) {
-                println("calculation result over 9999 thus over four digits thus ignore the instruction")
-            } else {
-                if (results.add(newValue)) {
-                    println("found new value, go deeper")
-                    println(results)
-                    recurseInstructionsPartB(newValue, instructions, results)
-                } else {
-                    println("value already known")
-                }
+            if (newValue <= 9999 && results.add(newValue)) {
+                recurseInstructionsPartB(newValue, instructions, results)
             }
         }
     }
