@@ -20,8 +20,8 @@ data class Graph<T>(val nodes: MutableMap<T, Node<T>> = mutableMapOf()) {
         return nodes.keys.filter { predicate.test(it) }
     }
 
-    fun getNode(predicate: Predicate<T>): List<Node<T>> {
-        return nodes.filter { predicate.test(it.key) }.values.toList()
+    fun getNode(predicate: Predicate<Node<T>>): List<Node<T>> {
+        return nodes.filter { predicate.test(it.value) }.values.toList()
     }
 
     fun getNode(t: T): Node<T>? {
@@ -71,7 +71,7 @@ data class Graph<T>(val nodes: MutableMap<T, Node<T>> = mutableMapOf()) {
                 continue
             }
 
-            // Iterate over all neighbors
+            // Iterate over all neighbours
             for (neighbour in node.neighbours.keys) {
 
                 // if neighbour is not seen
@@ -103,7 +103,7 @@ data class Graph<T>(val nodes: MutableMap<T, Node<T>> = mutableMapOf()) {
 
     fun writePlantUml(fileName: String) {
         val sb = StringBuilder()
-        sb.append("@startuml\n")
+        sb.append("@startdot\n")
         val graphAsString = createGraphvizString()
 
         sb.append(graphAsString)
@@ -125,7 +125,7 @@ data class Graph<T>(val nodes: MutableMap<T, Node<T>> = mutableMapOf()) {
 
         val exporter = DOTExporter<T, DefaultWeightedEdge>()
         exporter.setVertexAttributeProvider { v ->
-            val map: MutableMap<String, Attribute> = LinkedHashMap<String, Attribute>()
+            val map: MutableMap<String, Attribute> = LinkedHashMap()
             map["label"] = DefaultAttribute.createAttribute(v.toString())
             map
         }
