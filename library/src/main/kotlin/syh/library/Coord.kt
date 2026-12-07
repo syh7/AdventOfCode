@@ -25,7 +25,15 @@ data class Coord(val row: Int, val column: Int) {
         return allowedNeighbourDirections.any { this.relative(it) == other }
     }
 
-    fun plus(other: Coord): Coord {
+    fun calculateOffset(other: Coord): Direction {
+        return Direction(row - other.row, column - other.column)
+    }
+
+    fun divide(divisor: Int): Coord {
+        return Coord(this.row / divisor, this.column / divisor)
+    }
+
+    operator fun plus(other: Coord): Coord {
         return Coord(this.row + other.row, this.column + other.column)
     }
 }

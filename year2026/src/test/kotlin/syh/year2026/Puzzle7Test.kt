@@ -9,13 +9,12 @@ class Puzzle7Test {
 
     @Test
     fun a() {
-        assertEquals("", subject.doA("test"))
-        assertEquals("", subject.doA("actual"))
+        assertEquals("10185,13797", subject.doA("test"))
+        assertEquals("18360,14915", subject.doA("actual"))
     }
 
     @Test
     fun b() {
-        assertEquals("", subject.doB("test"))
         assertEquals("", subject.doB("actual"))
     }
 }
