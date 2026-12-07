@@ -50,7 +50,7 @@ class Puzzle10 : AbstractAocDay(10) {
             }
         }
 
-        return GaussianSolver.solve(coefficients, manual.joltage.toIntArray())
+        return GaussianSolver.solveMinimalSum(coefficients, manual.joltage.toIntArray())
     }
 
     private fun <T> checkEqual(a: List<T>, b: List<T>): Boolean {

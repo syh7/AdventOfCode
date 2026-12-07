@@ -3,6 +3,7 @@
 import syh.library.AbstractAocDay
 import syh.library.Coord
 import syh.library.Direction
+import syh.library.GaussianSolver
 
 class Puzzle7 : AbstractAocDay(7) {
     override fun doA(file: String): String {
@@ -57,189 +58,85 @@ class Puzzle7 : AbstractAocDay(7) {
     }
 
     override fun doB(file: String): String {
-        val instructions = readSingleLineFile(file)
-            .flatMap { parseInstruction(it) }
+        val ids = mutableSetOf<String>()
+        val instructions = mutableListOf<List<String>>()
 
-        val (locationInstructions, otherInstructions) = instructions.partition { it is Instruction.Location }
-
-        val knownLocations = mutableMapOf<String, Coord>()
-        locationInstructions.forEach {
-            knownLocations[it.id()] = it.calculate(knownLocations)
-        }
-
-        val leftoverInstructions = mutableListOf<Instruction>()
-        leftoverInstructions.addAll(otherInstructions)
-
-        var runNr = 0
-        while (!knownLocations.containsKey("X")) {
-            println("calculating $runNr")
-            val instructionsToCalculate = leftoverInstructions.filter { it.canCalculate(knownLocations) }
-            if (instructionsToCalculate.isEmpty()) {
-                println(knownLocations)
-                throw IllegalStateException("No leftover instructions found")
-            }
-            instructionsToCalculate
-                .forEach {
-                    val id = it.id()
-                    println("calculating $id with type ${it.javaClass}")
-                    val newLocation = it.calculate(knownLocations)
-                    knownLocations[id] = newLocation
-                    leftoverInstructions.remove(it)
-                }
-            runNr++
-        }
-
-        val coord = knownLocations["X"]!!
-        return "${coord.row},${coord.column}"
-    }
-
-    private fun dfsLocationB(instructions: List<String>, knownLocations: MutableMap<String, Coord>, current: String): Coord {
-        // return location if already known
-        if (knownLocations.containsKey(current)) {
-            return knownLocations[current]!!
-        }
-
-        // calculate the location to add it to the map and return it
-        val instructions = instructions.filter { it.contains(Regex("\\b$current\\b")) }
-        println("calculating $current:")
-        instructions.forEach { println(it) }
-        val sortedInstructions = instructions.sortedBy { if (it.contains("at")) 1 else if (it.contains("from")) 2 else 3 }
-        val instruction = sortedInstructions[0]
-
-        if (instruction.contains("between")) {
-            val split = instruction.split(" ")
-            val locA = split[3]
-            val locB = split[5]
-
-            println("$current depends on '$locA' and '$locB'")
-            val coordA = dfsLocationB(instructions, knownLocations, locA)
-            val coordB = dfsLocationB(instructions, knownLocations, locB)
-            val currentLocation = (coordA + coordB).divide(2)
-            knownLocations[current] = currentLocation
-            return currentLocation
-        }
-
-        if (instruction.contains("from")) {
-            val split = instruction.split(" ")
-            val offset = split[2]
-            val otherId = split[4]
-
-            println("$current depends is offset $offset from $otherId")
-            val otherLocation = dfsLocationB(instructions, knownLocations, otherId)
-            val (xOffset, yOffset) = offset.split(",").map(String::toInt)
-            val currentLocation = otherLocation.relative(Direction(xOffset, yOffset))
-            knownLocations[current] = currentLocation
-            return currentLocation
-        }
-
-        val (x, y) = instruction.split(" ")[4].split(",").map { it.trim() }.map(String::toInt)
-        val currentLocation = Coord(x, y)
-        println("$current is at $currentLocation")
-        knownLocations[current] = currentLocation
-        return currentLocation
-    }
-
-
-    private fun parseInstruction(str: String): List<Instruction> {
-        if (str.contains("at")) {
-            val (id, rest) = str.split(" ", limit = 2).map { it.trim() }
-            val (x, y) = rest.removePrefix("is at ").split(",").map { it.trim() }.map(String::toInt)
-            return listOf(Instruction.Location(id, Coord(x, y)))
-        }
-
-        if (str.contains("from")) {
-            val (id, rest) = str.split(" ", limit = 2).map { it.trim() }
-            val (offset, otherId) = rest.removePrefix("is ").split(" from ").map { it.trim() }
-            val (x, y) = offset.split(",").map(String::toInt)
-            id to Direction(x, y)
-            otherId to Direction(-x, -y)
-            return listOf(
-                Instruction.Offset(id, otherId, Direction(x, y)),
-                Instruction.Offset(otherId, id, Direction(-x, -y)),
-            )
-        }
-
-        if (str.contains("between")) {
+        readSingleLineFile(file).forEach { str ->
             val split = str.split(" ")
-            val idA = split[0]
-            val idB = split[3]
-            val idC = split[5]
-            return listOf(
-                Instruction.Between(idA, idB, idC),
-                Instruction.Line(idB, idA, idC),
-                Instruction.Line(idC, idA, idB),
-            )
-        }
-
-        throw IllegalArgumentException("cannot parse $str to instruction")
-    }
-
-    interface Instruction {
-        fun id(): String
-        fun canCalculate(knownLocations: Map<String, Coord>): Boolean
-        fun calculate(knownLocations: Map<String, Coord>): Coord
-
-        data class Location(private val id: String, private val coord: Coord) : Instruction {
-            override fun id(): String {
-                return id
-            }
-
-            override fun canCalculate(knownLocations: Map<String, Coord>): Boolean {
-                return true
-            }
-
-            override fun calculate(knownLocations: Map<String, Coord>): Coord {
-                return coord
+            val id = split[0]
+            if (split.contains("at")) {
+                ids.add(id)
+                instructions.add(listOf(id, "at", split[3]))
+            } else if (split.contains("from")) {
+                ids.add(id)
+                val otherId = split[4]
+                ids.add(otherId)
+                instructions.add(listOf(id, "from", split[2], otherId))
+            } else if (split.contains("between")) {
+                ids.add(id)
+                val otherA = split[3]
+                val otherB = split[5]
+                ids.add(otherA)
+                ids.add(otherB)
+                instructions.add(listOf(id, "between", otherA, otherB))
+            } else {
+                throw IllegalArgumentException("Invalid input $str")
             }
         }
 
-        data class Offset(private val id: String, private val other: String, private val offset: Direction) : Instruction {
-            override fun id(): String {
-                return id
-            }
+        instructions.forEach { println(it) }
 
-            override fun canCalculate(knownLocations: Map<String, Coord>): Boolean {
-                return knownLocations.containsKey(other)
-            }
+        val sortedIds = ids.sorted()
+        val idIndexMap = sortedIds.mapIndexed { index, id -> id to index }.toMap()
 
-            override fun calculate(knownLocations: Map<String, Coord>): Coord {
-                val otherLocation = knownLocations[other]!!
-                return otherLocation.relative(offset)
+        // two matrices, one for X coord, one for Y coord
+        val matrixX = Array(instructions.size) { DoubleArray(ids.size) { 0.0 } }
+        val matrixY = Array(instructions.size) { DoubleArray(ids.size) { 0.0 } }
+
+        val rightX = DoubleArray(ids.size) { 0.0 }
+        val rightY = DoubleArray(ids.size) { 0.0 }
+
+        instructions.forEachIndexed { instrIndex, instruction ->
+            val id = instruction[0]
+            val idIndex = idIndexMap[id]!!
+            if (instruction.contains("at")) {
+                val (x, y) = instruction[2].split(",").map(String::toDouble)
+                matrixX[instrIndex][idIndex] = 1.0
+                rightX[instrIndex] = x
+                matrixY[instrIndex][idIndex] = 1.0
+                rightY[instrIndex] = y
+            } else if (instruction.contains("from")) {
+                val otherId = instruction[3]
+                val (x, y) = instruction[2].split(",").map(String::toDouble)
+                val otherIndex = idIndexMap[otherId]!!
+                matrixX[instrIndex][idIndex] = 1.0
+                matrixX[instrIndex][otherIndex] = -1.0
+                rightX[instrIndex] = x
+                matrixY[instrIndex][idIndex] = 1.0
+                matrixY[instrIndex][otherIndex] = -1.0
+                rightY[instrIndex] = y
+            } else if (instruction.contains("between")) {
+                val otherA = instruction[2]
+                val otherB = instruction[3]
+                val otherAIndex = idIndexMap[otherA]!!
+                val otherBIndex = idIndexMap[otherB]!!
+                matrixX[instrIndex][idIndex] = 2.0
+                matrixX[instrIndex][otherAIndex] = -1.0
+                matrixX[instrIndex][otherBIndex] = -1.0
+                matrixY[instrIndex][idIndex] = 2.0
+                matrixY[instrIndex][otherAIndex] = -1.0
+                matrixY[instrIndex][otherBIndex] = -1.0
             }
         }
 
-        data class Between(private val id: String, private val otherA: String, private val otherB: String) : Instruction {
-            override fun id(): String {
-                return id
-            }
+        val resultX = GaussianSolver.solveRref(matrixX, rightX)
+        val resultY = GaussianSolver.solveRref(matrixY, rightY)
 
-            override fun canCalculate(knownLocations: Map<String, Coord>): Boolean {
-                return knownLocations.containsKey(otherA) && knownLocations.containsKey(otherB)
-            }
+        val idX = idIndexMap["X"]!!
+        val x = (resultX as GaussianSolver.LinearSystemResult.Infinite).particular[idX].toInt()
+        val y = (resultY as GaussianSolver.LinearSystemResult.Infinite).particular[idX].toInt()
 
-            override fun calculate(knownLocations: Map<String, Coord>): Coord {
-                val otherLocationA = knownLocations[otherA]!!
-                val otherLocationB = knownLocations[otherB]!!
-                return (otherLocationA + otherLocationB).divide(2)
-            }
-        }
-
-        data class Line(private val id: String, private val middle: String, private val otherOutside: String) : Instruction {
-            override fun id(): String {
-                return id
-            }
-
-            override fun canCalculate(knownLocations: Map<String, Coord>): Boolean {
-                return knownLocations.containsKey(middle) && knownLocations.containsKey(otherOutside)
-            }
-
-            override fun calculate(knownLocations: Map<String, Coord>): Coord {
-                val middleLocation = knownLocations[middle]!!
-                val otherOutsideLocation = knownLocations[otherOutside]!!
-                val direction = middleLocation.calculateOffset(otherOutsideLocation)
-                return middleLocation.relative(direction.multiply(-1))
-            }
-        }
+        return "$x,$y"
     }
 
 }

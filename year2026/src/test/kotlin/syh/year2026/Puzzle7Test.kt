@@ -15,6 +15,6 @@ class Puzzle7Test {
 
     @Test
     fun b() {
-        assertEquals("", subject.doB("actual"))
+        assertEquals("16807,12500", subject.doB("actual"))
     }
 }
