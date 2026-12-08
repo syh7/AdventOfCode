@@ -9,13 +9,13 @@ class Puzzle8Test {
 
     @Test
     fun a() {
-        assertEquals("", subject.doA("test"))
-        assertEquals("", subject.doA("actual"))
+        assertEquals("dceacbed", subject.doA("test"))
+        assertEquals("ktwbdknvwtcdktwb", subject.doA("actual"))
     }
 
     @Test
     fun b() {
-        assertEquals("", subject.doB("test"))
-        assertEquals("", subject.doB("actual"))
+        assertEquals("edebcaac", subject.doB("test"))
+        assertEquals("dctnvwwtkdctnvdb", subject.doB("actual"))
     }
 }
